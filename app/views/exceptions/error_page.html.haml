@@ -59,8 +59,5 @@
           %a{ href: '//site.landregistry.gov.uk/contact-us/form' }
             fill in our contact form.
         %li
-          For general transaction data enquiries, email
-          = mail_to('DRO@landregistry.gov.uk')
-        %li
-          For general price paid data enquiries, contact
+          For general transaction and Price Paid Data enquiries, contact
           = mail_to(Rails.application.config.contact_email_address)

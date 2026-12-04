@@ -24,6 +24,15 @@ class LandingTest < ActionDispatch::IntegrationTest
     assert_select 'h1', 'Open Data'
   end
 
+  test 'data enquiries go to the one contact address in both languages' do
+    %w[en cy].each do |lang|
+      get('/', params: { lang: })
+
+      assert_equal ["mailto:#{Rails.application.config.contact_email_address}"],
+                   css_select('a[href^="mailto:"]').pluck('href').uniq, "lang=#{lang}"
+    end
+  end
+
   test 'version number is visible' do
     get('/', params: { lang: 'en' })
     assert_select '.o-version', /#{Version::VERSION}/

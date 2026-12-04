@@ -79,6 +79,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- "Who to contact" on the landing page (English and Welsh) and the error pages
+  gives one address for transaction and Price Paid Data enquiries, and no longer
+  lists `DRO@landregistry.gov.uk`
+  [#226](https://github.com/epimorphics/lr-landing/issues/226)
 - Pages no longer set a session cookie. They are sent with
   `Cache-Control: public`, so a shared cache could have stored one visitor's
   cookie and replayed it to others. The cookie held only a CSRF token, and the
