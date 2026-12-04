@@ -37,6 +37,13 @@ class ErrorsTest < ActionDispatch::IntegrationTest
     assert_select 'a[href=?]', '/accessibility?lang=cy'
   end
 
+  test 'error pages give the one contact address for data enquiries' do
+    get '/this-route-does-not-exist'
+
+    assert_equal ["mailto:#{Rails.application.config.contact_email_address}"],
+                 css_select('a[href^="mailto:"]').pluck('href').uniq
+  end
+
   test 'error pages cannot be requested directly' do
     get '/500'
 

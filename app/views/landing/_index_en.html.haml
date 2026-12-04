@@ -158,9 +158,6 @@
     = link_to('About the House Price Index - Contacts', 'https://www.gov.uk/government/publications/about-the-uk-house-price-index/about-the-uk-house-price-index#contact')
 
 %p
-  For general transaction data enquiries email
-  = mail_to('DRO@landregistry.gov.uk')
-%p
-  For general Price Paid Data enquiries contact
+  For general transaction and Price Paid Data enquiries contact
   = succeed "." do
     = mail_to(Rails.application.config.contact_email_address)
