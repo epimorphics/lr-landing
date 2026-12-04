@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `@epimorphics/qonsole` is installed from GitHub Packages, which needs a token
   with `read:packages` for local installs and Docker builds (see the README)
 - Removed jQuery DataTables, Faraday and sassc from the bundle along with the engine
+- Updated `websocket-driver` to 0.9.2 and `websocket-extensions` to 0.3.0 to
+  address security advisories
 - **Metric change:** `internal_application_error` counts only responses with
   status 500, and its `message` label is now `<Class> in <controller#action>`,
   e.g. `RuntimeError in landing#index`. It was the text of a hash that included
