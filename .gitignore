@@ -24,24 +24,13 @@
 # Ignore Byebug command history file.
 .byebug_history
 
-# Node (Playwright only — not used in the application build)
+# Node: the qonsole web component and the Playwright tests
 node_modules/
 .yarn/*
 !.yarn/releases
 
-# Ignore precompiled javascript packs
-/public/packs
-/public/packs-test
+# Ignore precompiled assets and test coverage
 /public/assets
-
-# Ignore uploaded files in development
-/storage/*
-!/storage/.keep
-/public/uploads
-
-### Rails specific ###
-.byebug_history
-/public/system
 /coverage/
 tmp
 
