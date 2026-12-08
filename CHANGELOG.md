@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.4.0] - 2026-12-08
 
 ### Changed
 
@@ -78,6 +78,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `cookies_serializer`, `inflections`, `mime_types` and `wrap_parameters`
   initializers. More parameter names are filtered from logs, as in the Rails 8.1
   template
+- Updated to Ruby 3.4.13, Bundler 4.0.25 and Yarn 4.19.0, with gems on their
+  latest patch releases (`bundle update --patch`)
+- Updated `eslint` and `typescript-eslint` to clear `cross-spawn` and
+  `minimatch` advisories in the development tools
 
 ### Fixed
 
