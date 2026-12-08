@@ -27,14 +27,6 @@ Rails.application.configure do
   # as :all. Tests of the error pages turn the middleware on for themselves.
   config.action_dispatch.show_exceptions = :none
 
-  # Disable request forgery protection in test environment.
-  config.action_controller.allow_forgery_protection = false
-
-  # Tell Action Mailer not to deliver emails to the real world.
-  # The :test delivery method accumulates sent emails in the
-  # ActionMailer::Base.deliveries array.
-  config.action_mailer.delivery_method = :test
-
   # Print deprecation notices to the stderr.
   config.active_support.deprecation = :stderr
 
