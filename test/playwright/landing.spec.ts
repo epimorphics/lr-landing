@@ -157,12 +157,9 @@ test.describe('Header', () => {
     const mobileNav = page.locator('nav, [role="navigation"]').first()
     await expect(mobileNav).toBeVisible()
 
-    // The desktop nav items list should no longer be visually expanded
-    // (implementation varies: may be hidden, collapsed, or behind a toggle)
-    const navList = page.locator('nav ul li, [role="navigation"] ul li').first()
-    // Just verify the page is still functional at mobile width
+    // How the nav items collapse varies (hidden, collapsed or behind a
+    // toggle), so just verify the page is still functional at mobile width
     await expect(page.locator('h1')).toBeVisible()
-    expect(navList).toBeDefined()
   })
 })
 

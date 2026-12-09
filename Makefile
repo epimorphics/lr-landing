@@ -8,10 +8,10 @@ ACCOUNT?=$(shell aws sts get-caller-identity | jq -r .Account)
 AWS_REGION?=eu-west-1
 ECR?=${ACCOUNT}.dkr.ecr.${AWS_REGION}.amazonaws.com
 GPR_OWNER?=epimorphics
-NAME?=$(shell awk -F: '$$1=="name" {print $$2}' deployment.yaml | sed -e 's/[[:blank:]]//g')
+APP_NAME?=$(shell awk -F: '$$1=="name" {print $$2}' deployment.yaml | sed -e 's/[[:blank:]]//g')
 PAT?=$(shell read -p 'Github access token:' TOKEN; echo $$TOKEN)
 
-SHORTNAME?=$(shell echo ${NAME} | cut -f2 -d/)
+SHORTNAME?=$(shell echo ${APP_NAME} | cut -f2 -d/)
 STAGE?=dev
 RAILS_RELATIVE_URL_ROOT?=/
 
@@ -20,7 +20,7 @@ COMMIT=$(shell git rev-parse --short HEAD)
 VERSION?=$(shell /usr/bin/env ruby -e 'require "./app/lib/version" ; puts Version::VERSION')
 TAG?=$(shell printf '%s_%s_%08d' ${VERSION} ${COMMIT} ${GITHUB_RUN_NUMBER})
 
-IMAGE?=${NAME}/${STAGE}
+IMAGE?=${APP_NAME}/${STAGE}
 REPO?=${ECR}/${IMAGE}
 
 BUNDLE_CFG=.bundle/config
@@ -62,7 +62,7 @@ image: auth ## Build the Docker image
 		--build-arg git_branch=${BRANCH} \
 		--build-arg git_commit_hash=${COMMIT} \
 		--build-arg github_run_number=${GITHUB_RUN_NUMBER} \
-		--build-arg image_name=${NAME} \
+		--build-arg image_name=${APP_NAME} \
 		--tag ${REPO}:${TAG} \
 		.
 	@echo Done.
@@ -82,12 +82,12 @@ vars: ## Display build environment variables
 	@echo "Docker: ${REPO}:${TAG}"
 	@echo "ACCOUNT           = ${ACCOUNT}"
 	@echo "ALPINE_VERSION    = ${ALPINE_VERSION}"
+	@echo "APP_NAME          = ${APP_NAME}"
 	@echo "AWS_REGION        = ${AWS_REGION}"
 	@echo "BUNDLER_VERSION   = ${BUNDLER_VERSION}"
 	@echo "COMMIT            = ${COMMIT}"
 	@echo "ECR               = ${ECR}"
 	@echo "GPR_OWNER         = ${GPR_OWNER}"
-	@echo "NAME              = ${NAME}"
 	@echo "RAILS_RELATIVE_URL_ROOT = ${RAILS_RELATIVE_URL_ROOT}"
 	@echo "REPO              = ${REPO}"
 	@echo "RUBY_VERSION      = ${RUBY_VERSION}"
