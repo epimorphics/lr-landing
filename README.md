@@ -141,7 +141,7 @@ open coverage/index.html
 Playwright is used for end-to-end browser automation. Node is required only for this:
 it is not used in the application build.
 
-**Prerequisites:** Node 24 via [nvm](https://github.com/nvm-sh/nvm):
+**Prerequisites:** Node 26 via [nvm](https://github.com/nvm-sh/nvm):
 
 ```bash
 nvm install   # reads .nvmrc automatically
